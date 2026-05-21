@@ -1,4 +1,10 @@
-from django.http import HttpResponse
+from django.shortcuts import render
+from to_do_app.models import Task
 
 def home(request):
-    return HttpResponse('<h1>Hello from home</h1>')
+    tasks = Task.objects.filter(is_completed=False)
+    context = {
+        'tasks': tasks
+    }
+    print(tasks)
+    return render(request, 'home.html', context)
