@@ -29,11 +29,11 @@
                 <div class="card m-1">
                     {% for task in tasks %}
                     <div class="card-body">
-                        {{ task.task }}
+                        {{ task.task }} - PK {{ task.pk }}
                         <span style="position: relative; float: right;">
-                            <a class="btn btn-success"><i class="fa fa-check"></i> Mark as Done</a>
-                            <a class="btn btn-danger"><i class="fa fa-trash"></i></a>
-                            <a class="btn btn-primary"><i class="fa fa-pencil"></i></a>
+                            <a href='{% url 'mark_done' task.pk %}' class="btn btn-success"><i class="fa fa-check"></i> Mark as Done</a>
+                            <a href='{% url 'delete_task' task.pk %}' class="btn btn-danger"><i class="fa fa-trash"></i></a>
+                            <a href='{% url 'edit_task' task.pk %}' class="btn btn-primary"><i class="fa fa-pencil"></i></a>
                         </span>
                     </div>
                     {% endfor %}
@@ -44,9 +44,14 @@
                 <h5>Completed Tasks</h5>
                 <!-- List of all the tasks that have completed -->
                 <div class="card m-1">
+                {% for task in completed_task %}
                     <div class="card-body">
-                        This is the completed task.
+                        {{ task.task }}
+                        <span style="position: relative; float: right;">
+                        <a href='{% url 'mark_undone' task.pk %}' class="btn btn-danger"><i class="fa fa-check"></i> Mark as UnDone</a>
+                        </span>
                     </div>
+                {% endfor %}
                 </div>
             </div>
         </div>
